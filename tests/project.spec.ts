@@ -79,3 +79,21 @@ describe('launch', () => {
         expect(__getSpawnedArgv()).toEqual([['idea', PROJECT_PATH]]);
     });
 });
+
+describe('getProjectIconPath', () => {
+    it('prefers icon.svg over icon.png', () => {
+        __setFiles({[`${PROJECT_PATH}/.idea/icon.svg`]: '', [`${PROJECT_PATH}/.idea/icon.png`]: ''});
+
+        expect(proj(null).getProjectIconPath()).toBe(`${PROJECT_PATH}/.idea/icon.svg`);
+    });
+
+    it('falls back to icon.png', () => {
+        __setFiles({[`${PROJECT_PATH}/.idea/icon.png`]: ''});
+
+        expect(proj(null).getProjectIconPath()).toBe(`${PROJECT_PATH}/.idea/icon.png`);
+    });
+
+    it('returns null without a project icon', () => {
+        expect(proj(null).getProjectIconPath()).toBeNull();
+    });
+});

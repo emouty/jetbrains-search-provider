@@ -90,9 +90,9 @@ export class JetBrainsProject {
     // would memoize a spurious "missing" for the rest of the provider's life.
     getProjectIconPath(): string | null {
         if (this._projectIconPath === undefined) {
-            const iconPath = GLib.build_filenamev([this.path, '.idea', 'icon.png']);
-            const iconFile = Gio.File.new_for_path(iconPath);
-            this._projectIconPath = iconFile.query_exists(null) ? iconPath : null;
+            this._projectIconPath = ['icon.svg', 'icon.png']
+                .map(name => GLib.build_filenamev([this.path, '.idea', name]))
+                .find(iconPath => Gio.File.new_for_path(iconPath).query_exists(null)) ?? null;
         }
         return this._projectIconPath;
     }
